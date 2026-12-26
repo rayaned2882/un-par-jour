@@ -35,6 +35,8 @@ lireListe()
       .then((resume) => {
         document.getElementById('resume').textContent = resume.extract;
       document.getElementById('description').textContent = resume.description || "Aucune description disponible.";
+      document.getElementById('source').hidden = false;
+      document.getElementById('lien').href = resume.content_urls.desktop.page;
         if (resume.thumbnail) {
           const image = document.getElementById('image');
           image.src = resume.thumbnail.source;
