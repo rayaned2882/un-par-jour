@@ -136,6 +136,7 @@ function afficherCarnet() {
       liste.textContent = "";
       reponse.data.forEach((article) => {
         const ligne = document.createElement('li');
+        ligne.classList.add('carnet__article');   //  = le nom de ta variable li
         ligne.textContent = article.titre + " : " + article.note + " (" + article.date_ajout + ")";
         liste.appendChild(ligne);
       });

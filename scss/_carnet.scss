@@ -1,0 +1,15 @@
+.carnet {
+  margin-top: 16px;               // l'espace avant la section
+
+  &__liste {
+    list-style: none;             // pour enlever les puces
+    padding: 0;
+  }
+
+  &__article {
+    background-color: $peche;       // ta couleur pêche
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 16px;          // l'espace entre deux notes
+  }
+}

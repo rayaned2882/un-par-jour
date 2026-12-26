@@ -57,4 +57,18 @@ body {
   cursor: pointer;
 }
 
+.carnet {
+  margin-top: 16px;
+}
+.carnet__liste {
+  list-style: none;
+  padding: 0;
+}
+.carnet__article {
+  background-color: #ffbca0;
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 16px;
+}
+
 /*# sourceMappingURL=style.css.map */

@@ -1,4 +1,4 @@
-const CACHE = "app-v7";
+const CACHE = "app-v9";
 const FICHIERS = ["./", "index.html", "app.js", "manifest.json", "icone-192.png", "icone-512.png","style.css"];
 
 self.addEventListener("install", (event) => {
