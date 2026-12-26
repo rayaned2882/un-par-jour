@@ -34,7 +34,11 @@ lireListe()
     lireResume(fruits[indice].titre)
       .then((resume) => {
         document.getElementById('resume').textContent = resume.extract;
-      document.getElementById('description').textContent = resume.description || "Aucune description disponible.";
+        if (resume.type === "disambiguation") {
+          document.getElementById('description').textContent = "Page de désambiguïsation.";
+        } else {
+          document.getElementById('description').textContent = resume.description || "Aucune description disponible.";
+        }
       document.getElementById('source').hidden = false;
       document.getElementById('lien').href = resume.content_urls.desktop.page;
         if (resume.thumbnail) {
@@ -45,7 +49,7 @@ lireListe()
         }
       })
       .catch((erreur) => {
-        document.getElementById('resume').textContent = resume ? resume.extract : "Impossible de lire le résumé.";
+        document.getElementById('resume').textContent = "Impossible de lire le résumé.";
         
       });
   })
@@ -56,4 +60,30 @@ lireListe()
   localStorage.setItem('cle', champ.value);
   champ.value = "";
   document.getElementById('message-cle').textContent = "Clé enregistrée";
+});
+
+
+document.getElementById('garder').addEventListener('click', () => {
+  const message = document.getElementById('message-garder');
+  const cle = localStorage.getItem('cle');
+  if (!cle) {
+    message.textContent = "Enregistre d'abord ta clé dans Réglages.";
+    return;
+  }
+
+  fetch("api/carnet.php", {
+    method: "POST",
+    headers: { "X-Cle": cle },
+    body: JSON.stringify({
+      titre: document.getElementById('titre').textContent,
+      note: document.getElementById('note').value
+    })
+  })
+    .then((response) => {
+      if (response.status === 201) message.textContent = "Article gardé.";
+      else if (response.status === 401) message.textContent = "Clé refusée.";
+      else if (response.status === 422) message.textContent = "La note est obligatoire (500 caractères maximum).";
+      else message.textContent = "Erreur, rien n'a été gardé.";
+    })
+    .catch(() => message.textContent = "Pas de réseau, rien n'a été gardé.");
 });
