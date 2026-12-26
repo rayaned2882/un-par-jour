@@ -50,3 +50,10 @@ lireListe()
       });
   })
   .catch((erreur) => document.getElementById('titre').textContent = "Impossible de lire la liste.");
+
+  document.getElementById('enregistrer-cle').addEventListener('click', () => {
+  const champ = document.getElementById('cle');
+  localStorage.setItem('cle', champ.value);
+  champ.value = "";
+  document.getElementById('message-cle').textContent = "Clé enregistrée";
+});
