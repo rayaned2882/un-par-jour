@@ -126,7 +126,11 @@ document.getElementById('garder').addEventListener('click', () => {
 
 function afficherCarnet() {
   fetch("api/carnet.php")
-    .then((response) => response.json())
+   .then((response) => {
+  const date = new Date(response.headers.get("Date"));
+  document.getElementById('date-carnet').textContent = "Données du " + date.toLocaleString('fr-BE');
+  return response.json();
+})
     .then((reponse) => {
       const liste = document.getElementById('liste-carnet');
       liste.textContent = "";
