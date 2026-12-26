@@ -21,7 +21,36 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         header("Content-Type: application/json; charset=utf-8");
         echo json_encode(["erreur" => "Clé invalide"]);
         exit;
-    }
+    }     
+    
+    $donnees = json_decode(file_get_contents("php://input"), true);
+       
+    if (json_last_error() !== JSON_ERROR_NONE) {
+
+        http_response_code(400);
+        header("Content-Type: application/json; charset=utf-8");
+        echo json_encode(["erreur" => "JSON invalide"]);
+
+        exit;
+    }     
+    
+    $titre = trim($donnees["titre"] ?? "");
+        $note  = trim($donnees["note"] ?? "");
+
+    if ($titre === "" || $note === "" || mb_strlen($note) > 500) { 
+
+        http_response_code(422);
+        header("Content-Type: application/json; charset=utf-8");
+        echo json_encode(["erreur" => "Données manquantes ou note trop longue"]);
+
+        exit;
+    } 
+
+        $insertion = $pdo->prepare("INSERT INTO carnet (titre, note) VALUES (?, ?)");
+    $insertion->execute([$titre, $note]);
+    http_response_code(201);
+    header("Content-Type: application/json; charset=utf-8");
+    echo json_encode(["data" => ["titre" => $titre, "note" => $note]]);
 
     exit;
 }
