@@ -8,12 +8,14 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <nav>
   <button id="precedent">Jour précédent</button>
   <button id="aujourdhui">Aujourd'hui</button>
   <button id="suivant">Jour suivant</button>
   <p id="date"></p>
 </nav> 
+
 <article class="fiche">
     <h1 id="titre" class="fiche__titre"></h1>
     <p id="resume" class="fiche__resume"></p>
@@ -22,8 +24,8 @@
     <p id="source" hidden>Source : <a id="lien">Wikipédia</a>, CC BY-SA</p>
 </article>
 
-    <textarea id="note" maxlength="500" placeholder="Ta note"></textarea>
-<button id="garder">Garder</button>
+    <textarea id="note" maxlength="500" class="garder__note" placeholder="Ta note"></textarea>
+<button id="garder" class="bouton">Garder</button>
 <p id="message-garder"></p>
 
 <section id="carnet">

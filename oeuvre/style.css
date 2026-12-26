@@ -1,33 +1,17 @@
-body {
-  font-family: "Arial, sans-serif";
-  line-height: 1.5;
-}
+/* Error: Can't find stylesheet to import.
+ *   ,
+ * 3 | @import "bouton";
+ *   |         ^^^^^^^^
+ *   '
+ *   scss\style.scss 3:9  root stylesheet */
 
-.fiche {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 16px;
-  background-color: #ffbca0;
-  border-radius: 8px;
+body::before {
+  font-family: "Source Code Pro", "SF Mono", Monaco, Inconsolata, "Fira Mono",
+      "Droid Sans Mono", monospace, monospace;
+  white-space: pre;
+  display: block;
+  padding: 1em;
+  margin-bottom: 1em;
+  border-bottom: 2px solid black;
+  content: "Error: Can't find stylesheet to import.\a   \2577 \a 3 \2502  @import \"bouton\";\a   \2502          ^^^^^^^^\a   \2575 \a   scss\\style.scss 3:9  root stylesheet";
 }
-.fiche__titre {
-  color: #2b1a14;
-  font-size: 2rem;
-  padding: 8px 12px;
-}
-.fiche__resume {
-  color: #2b1a14;
-  font-size: 16px;
-}
-.fiche__description {
-  color: #2b1a14;
-  font-size: 16px;
-}
-.fiche__image {
-  max-width: 100%;
-  border-radius: 8px;
-  color: #2b1a14;
-  font-size: 16px;
-}
-
-/*# sourceMappingURL=style.css.map */
