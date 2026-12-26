@@ -22,7 +22,7 @@ function lireResume(titre) {
     .then((response) => {
       if (!response.ok) throw new Error("Erreur " + response.status);
       return response.json();
-    })
+    });
     
 }
 
@@ -34,9 +34,17 @@ lireListe()
     lireResume(fruits[indice].titre)
       .then((resume) => {
         document.getElementById('resume').textContent = resume.extract;
+      document.getElementById('description').textContent = resume.description || "Aucune description disponible.";
+        if (resume.thumbnail) {
+          const image = document.getElementById('image');
+          image.src = resume.thumbnail.source;
+          image.alt = resume.title;          // quel texte décrit l'image ? pense à resume.title
+          image.hidden = false;
+        }
       })
       .catch((erreur) => {
-        document.getElementById('resume').textContent = "Impossible de lire le résumé.";
+        document.getElementById('resume').textContent = resume ? resume.extract : "Impossible de lire le résumé.";
+        
       });
   })
   .catch((erreur) => document.getElementById('titre').textContent = "Impossible de lire la liste.");
