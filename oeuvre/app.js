@@ -80,10 +80,30 @@ document.getElementById('garder').addEventListener('click', () => {
     })
   })
     .then((response) => {
-      if (response.status === 201) message.textContent = "Article gardé.";
+      if (response.status === 201) {
+  message.textContent = "Article gardé.";
+  afficherCarnet();
+}
       else if (response.status === 401) message.textContent = "Clé refusée.";
       else if (response.status === 422) message.textContent = "La note est obligatoire (500 caractères maximum).";
       else message.textContent = "Erreur, rien n'a été gardé.";
     })
     .catch(() => message.textContent = "Pas de réseau, rien n'a été gardé.");
 });
+
+
+function afficherCarnet() {
+  fetch("api/carnet.php")
+    .then((response) => response.json())
+    .then((reponse) => {
+      const liste = document.getElementById('liste-carnet');
+      liste.textContent = "";
+      reponse.data.forEach((article) => {
+        const ligne = document.createElement('li');
+        ligne.textContent = article.titre + " : " + article.note + " (" + article.date_ajout + ")";
+        liste.appendChild(ligne);
+      });
+    });
+}
+
+afficherCarnet();
