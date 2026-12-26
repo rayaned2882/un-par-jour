@@ -1,0 +1,8 @@
+.bouton {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;          // haut/bas, puis gauche/droite
+  background-color: $texte;     // une couleur foncée
+  color: $fond;                // lisible sur ce fond
+  cursor: pointer;
+}
