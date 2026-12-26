@@ -1,8 +1,36 @@
-const CACHE = "app-v1";
+const CACHE = "app-v3";
 const FICHIERS = ["./", "index.html", "app.js", "manifest.json", "icone-192.png", "icone-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE).then((cache) => cache.addAll(FICHIERS))
   );
+});
+
+self.addEventListener("fetch", (event) => {
+  const requete = event.request;
+  if (requete.method !== "GET") return;
+
+  const donnees = requete.url.includes("opensheet.elk.sh")
+    || requete.url.includes("wikipedia.org")
+    || requete.url.includes("wikimedia.org")
+    || requete.url.includes("carnet.php");
+
+  if (donnees) {
+    event.respondWith(
+      fetch(requete)
+        .then((reponse) => {
+          if (reponse.ok) {
+            const copie = reponse.clone();
+            caches.open(CACHE).then((cache) => cache.put(requete, copie));
+          }
+          return reponse;
+        })
+        .catch(() => caches.match(requete))
+    );
+  } else {
+    event.respondWith(
+      caches.match(requete).then((enCache) => enCache || fetch(requete))
+    );
+  }
 });
