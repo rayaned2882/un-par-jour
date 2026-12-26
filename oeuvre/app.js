@@ -8,6 +8,7 @@ function numeroDuJour(date) {        // définition
 }
 
 
+
 function lireListe() {
   return fetch("https://opensheet.elk.sh/1Sq59GOMNevGhye0TBewLwvP-P3LQoI5QBkAu-P_yBM0/createur-de-caracteres")
     .then((response) => {
@@ -26,9 +27,16 @@ function lireResume(titre) {
     
 }
 
+function afficherJour(date) {
+    document.getElementById('date').textContent = date.toLocaleDateString('fr-BE');
+  document.getElementById('image').hidden = true;
+  document.getElementById('source').hidden = true;
+  document.getElementById('resume').textContent = "";
+  document.getElementById('description').textContent = "";
+
 lireListe()
     .then((fruits) => {
-    const numero = numeroDuJour(new Date());   // appelle ta fonction avec la date d'aujourd'hui
+    const numero = numeroDuJour(date);   // appelle ta fonction avec la date d'aujourd'hui
     const indice = numero % fruits.length;   // le reste de numero divisé par la longueur de la liste
     document.getElementById('titre').textContent = fruits[indice].titre;
     lireResume(fruits[indice].titre)
@@ -54,6 +62,30 @@ lireListe()
       });
   })
   .catch((erreur) => document.getElementById('titre').textContent = "Impossible de lire la liste.");
+
+} 
+
+let jourAffiche = new Date();
+afficherJour(jourAffiche);
+
+document.getElementById('precedent').addEventListener('click', () => {
+  if (numeroDuJour(jourAffiche) > 0) {
+    jourAffiche.setDate(jourAffiche.getDate() - 1);
+    afficherJour(jourAffiche);
+  }
+});
+
+document.getElementById('suivant').addEventListener('click', () => {
+  if (numeroDuJour(jourAffiche) < numeroDuJour(new Date())) {
+    jourAffiche.setDate(jourAffiche.getDate() + 1);
+    afficherJour(jourAffiche);
+  }
+});
+
+document.getElementById('aujourdhui').addEventListener('click', () => {
+  jourAffiche = new Date();
+  afficherJour(jourAffiche);
+});
 
   document.getElementById('enregistrer-cle').addEventListener('click', () => {
   const champ = document.getElementById('cle');
