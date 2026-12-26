@@ -13,6 +13,18 @@ try {
    exit;
     
 }
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $recue = $_SERVER["HTTP_X_CLE"] ?? "";
+
+    if (!hash_equals($cle, $recue)) {
+        http_response_code(401);
+        header("Content-Type: application/json; charset=utf-8");
+        echo json_encode(["erreur" => "Clé invalide"]);
+        exit;
+    }
+
+    exit;
+}
 
  $requete = $pdo->query("SELECT titre, note,date_ajout FROM carnet ORDER BY date_ajout DESC");
 $articles = $requete->fetchAll(PDO::FETCH_ASSOC);
