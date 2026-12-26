@@ -139,3 +139,7 @@ function afficherCarnet() {
 }
 
 afficherCarnet();
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
