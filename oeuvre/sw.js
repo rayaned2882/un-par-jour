@@ -1,9 +1,17 @@
-const CACHE = "app-v4";
-const FICHIERS = ["./", "index.html", "app.js", "manifest.json", "icone-192.png", "icone-512.png"];
+const CACHE = "app-v6";
+const FICHIERS = ["./", "index.html", "app.js", "manifest.json", "icone-192.png", "icone-512.png","style.css"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE).then((cache) => cache.addAll(FICHIERS))
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((noms) =>
+      Promise.all(noms.filter((nom) => nom !== CACHE).map((nom) => caches.delete(nom)))
+    )
   );
 });
 

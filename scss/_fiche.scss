@@ -1,0 +1,12 @@
+.fiche {
+  &__titre {
+    background-color: rgb(45, 97, 66);
+    color: gray;
+    font-size: 20px;
+  }
+  &__resume {
+    background-color: rgb(45, 97, 66);
+    color: gray;
+    font-size: 16px;
+  }
+}
