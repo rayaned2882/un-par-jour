@@ -1,17 +1,32 @@
+
+body {
+  font-family: $police;         // ex. Georgia, serif
+  line-height: 1.5;
+}
+
 .fiche {
+
+
+  max-width: 600px;           // largeur d'une colonne agréable, ex. 600px
+  margin: 0 auto;           // centre la carte
+  padding: 16px;             // l'air à l'intérieur
+  background-color: $fond;    // ta couleur pêche
+  border-radius: 8px;       // les coins arrondis
+
+
   &__titre {
-    background-color: $fond;
+    
     color: $texte;
     font-size: 2rem;
     padding: 8px 12px;
   }
   &__resume {
-    background-color: $fond;
+    
     color: $texte;
     font-size: 16px;
   }
   &__description {
-    background-color: $fond;
+    
     color: $texte;
     font-size: 16px;
   }

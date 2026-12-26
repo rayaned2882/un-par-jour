@@ -1,16 +1,25 @@
-.fiche__titre {
+body {
+  font-family: "Arial, sans-serif";
+  line-height: 1.5;
+}
+
+.fiche {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px;
   background-color: #ffbca0;
+  border-radius: 8px;
+}
+.fiche__titre {
   color: #2b1a14;
   font-size: 2rem;
   padding: 8px 12px;
 }
 .fiche__resume {
-  background-color: #ffbca0;
   color: #2b1a14;
   font-size: 16px;
 }
 .fiche__description {
-  background-color: #ffbca0;
   color: #2b1a14;
   font-size: 16px;
 }
