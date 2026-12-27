@@ -1,4 +1,4 @@
-const CACHE = "app-v9";
+const CACHE = "app-v10";
 const FICHIERS = ["./", "index.html", "app.js", "manifest.json", "icone-192.png", "icone-512.png","style.css"];
 
 self.addEventListener("install", (event) => {
@@ -11,6 +11,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((noms) =>
       Promise.all(noms.filter((nom) => nom !== CACHE).map((nom) => caches.delete(nom)))
+    .then(() => self.clients.claim())   // la méthode qui "prend le contrôle" des pages ouvertes
     )
   );
 });

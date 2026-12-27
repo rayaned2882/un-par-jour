@@ -145,6 +145,13 @@ function afficherCarnet() {
 
 afficherCarnet();
 
+navigator.serviceWorker.addEventListener('controllerchange', () => {
+    // le service worker vient de prendre la main : on redemande les données,
+    // cette fois il les mettra en cache
+    afficherJour(jourAffiche);   // la fonction qui affiche la fiche
+    afficherCarnet();              // la fonction qui affiche le carnet
+});
+
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js");
 }
