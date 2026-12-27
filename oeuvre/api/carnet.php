@@ -37,7 +37,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $titre = trim($donnees["titre"] ?? "");
         $note  = trim($donnees["note"] ?? "");
 
-    if ($titre === "" || $note === "" || mb_strlen($note) > 500) { 
+    if ($titre === "" || $note === "" || mb_strlen($note) > 500 || mb_strlen($titre) > 100) { 
 
         http_response_code(422);
         header("Content-Type: application/json; charset=utf-8");
@@ -52,6 +52,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     header("Content-Type: application/json; charset=utf-8");
     echo json_encode(["data" => ["titre" => $titre, "note" => $note]]);
 
+    exit;
+}
+
+if ($_SERVER["REQUEST_METHOD"] !== "GET") {   // la seule méthode encore permise ici
+    http_response_code(405);
+    header("Content-Type: application/json");
+    echo json_encode(["erreur" => "Méthode non autorisée"]);
     exit;
 }
 
